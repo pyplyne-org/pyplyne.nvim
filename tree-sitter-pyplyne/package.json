@@ -4,14 +4,14 @@
   "description": "Tree-sitter grammar for PyPlyne.",
   "author": "Ben Brown",
   "license": "Apache-2.0",
-  "homepage": "https://github.com/pyplyne-org/pyplyne#readme",
+  "homepage": "https://github.com/pyplyne-org/pyplyne.nvim#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/pyplyne-org/pyplyne.git",
-    "directory": "editors/nvim-pyplyne/tree-sitter-pyplyne"
+    "url": "https://github.com/pyplyne-org/pyplyne.nvim.git",
+    "directory": "tree-sitter-pyplyne"
   },
   "bugs": {
-    "url": "https://github.com/pyplyne-org/pyplyne/issues"
+    "url": "https://github.com/pyplyne-org/pyplyne.nvim/issues"
   },
   "main": "grammar.js",
   "keywords": [

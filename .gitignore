@@ -1,0 +1,5 @@
+node_modules/
+tree-sitter-pyplyne/src/
+tree-sitter-pyplyne/.tree-sitter/
+__pycache__/
+.pytest_cache/

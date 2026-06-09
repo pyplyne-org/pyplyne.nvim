@@ -2,10 +2,6 @@
 
 Neovim support for `.pyplyne` files.
 
-This plugin is currently installed from this repository. Package-manager
-publishing is pending. A cleaner GitHub/LazyVim install path is tracked in
-https://github.com/pyplyne-org/pyplyne/issues/5.
-
 It registers the `pyplyne` filetype, wires the local Tree-sitter grammar into
 `nvim-treesitter`, provides highlight/indent queries, and adds interactive
 commands backed by `pyplyne serve`.
@@ -27,18 +23,12 @@ remains the Lark grammar in `src/pyplyne/grammar.lark`.
 Install PyPlyne in the project where you write `.pyplyne` files first. The
 plugin runs `uv run pyplyne` by default.
 
-This is a local source-checkout install path. Lazy.nvim can install plugins from
-GitHub, but this plugin currently lives in the nested `editors/nvim-pyplyne`
-directory inside the main repo, so a clean GitHub install recipe needs follow-up
-packaging or runtime-path work.
-
 Create `~/.config/nvim/lua/plugins/pyplyne.lua`:
 
 ```lua
 return {
   {
-    dir = "/path/to/pyplyne/editors/nvim-pyplyne",
-    name = "pyplyne.nvim",
+    "pyplyne-org/pyplyne.nvim",
     lazy = false,
     opts = {},
     config = function(_, opts)
@@ -141,8 +131,9 @@ local parser_config = require("nvim-treesitter.parsers").get_parser_configs()
 
 parser_config.pyplyne = {
   install_info = {
-    url = "/path/to/pyplyne/editors/nvim-pyplyne/tree-sitter-pyplyne",
+    url = "https://github.com/pyplyne-org/pyplyne.nvim",
     files = { "src/parser.c" },
+    location = "tree-sitter-pyplyne",
     generate_requires_npm = true,
     requires_generate_from_grammar = true,
   },
@@ -167,7 +158,7 @@ Then run:
 From this repository:
 
 ```bash
-cd editors/nvim-pyplyne/tree-sitter-pyplyne
+cd tree-sitter-pyplyne
 npx --yes tree-sitter-cli@0.26.9 generate
 npx --yes tree-sitter-cli@0.26.9 test
 ```

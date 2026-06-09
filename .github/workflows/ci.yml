@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: rhysd/action-setup-vim@v1
+        with:
+          neovim: true
+          version: v0.10.4
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential
+          nvim --version
+
+      - name: Install Python test dependencies
+        run: python -m pip install pytest
+
+      - name: Run plugin tests
+        run: python -m pytest
+
+      - name: Test Tree-sitter grammar
+        working-directory: tree-sitter-pyplyne
+        run: |
+          npx --yes tree-sitter-cli@0.26.9 generate
+          npx --yes tree-sitter-cli@0.26.9 test
